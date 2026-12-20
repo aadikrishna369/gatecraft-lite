@@ -1,46 +1,15 @@
 # Gatecraft (Lite) — Digital Logic Simulator
 
-A browser-based digital logic workbench built with **pure Vanilla HTML, CSS and JavaScript** — no Fabric.js, Konva, React Flow or graph libraries. Rendering is done with an inline `<svg>` plus a `<canvas>` for the timing diagram.
+A browser-based digital logic workbench built with **pure Vanilla HTML, CSS and JavaScript**
 
-**Live site:** _add your deployed link here_
+**Live site:** https://aadikrishna369.github.io/gatecraft-lite/
 
 ## Screenshots / recording
 
-Add your captures to the `screenshots/` folder and keep these links:
+<img width="1915" height="912" alt="image" src="https://github.com/user-attachments/assets/18732427-62cc-4b2c-b87d-e594b02615af" />
 
-![Half Adder running](screenshots/half-adder.png)
-![SR-Latch with timing diagram](screenshots/sr-latch.png)
+https://github.com/user-attachments/assets/a92af967-0105-4840-99e3-1927719ec79a
 
-_Screen recording:_ add your link or `screenshots/demo.mp4` here.
-
-## Files
-
-| File | Purpose |
-|---|---|
-| `index.html` | Page structure: toolbar, SVG workspace, timing panel, sidebar |
-| `style.css` | Dark theme, layout, all animations (current flow, ripples, pop-ins) |
-| `script.js` | Graph model, rendering, tick engine, persistence, inspector, timing diagram |
-
-Open `index.html` directly in a browser, or deploy the folder as a static site (e.g. `vercel --prod`).
-
-## Features by checkpoint
-
-**Checkpoint 1 — Workspace & wiring**
-- Fixed-grid (20px snap) SVG workspace. Add **Input (toggle), AND, OR, NOT, XOR, LED** (plus an optional **Clock**).
-- Drag gates, select them, delete with `Delete`/`Backspace` or the *Delete selected* button.
-- Wire by clicking an **output pin**, then an **input pin**. Click a wire to delete it. `Esc` cancels a pending wire.
-- HIGH (1) is amber with glowing, flowing current dots; LOW (0) is dim blue — on wires, pins, inputs and LEDs.
-
-**Checkpoint 2 — Feedback-safe tick engine**
-- Double-buffered discrete simulation with **Play / Pause / Step** and a 1–30 ticks-per-second slider.
-- SR-Latch, Oscillator and any feedback loop run with zero recursion, so no "Maximum call stack size exceeded".
-
-**Checkpoint 3 — Save, load & presets**
-- Auto-saves to `localStorage` on every change and restores on reload.
-- **Export / Import JSON** (validated; bad files show a message, never throw).
-- One-click presets: **Half Adder**, **SR-Latch**, **Oscillator**.
-
-**Extras:** Clock component, live **timing diagram** (last 64 ticks of Inputs/Clocks/LEDs), circuit stats, per-gate **inspector** with live truth table, renamable gates, keyboard shortcuts (`Space` = play/pause).
 
 ## How the simulation works
 
@@ -60,19 +29,6 @@ function stepSimulation(){
 }
 ```
 
-## JSON format
-
-```json
-{
-  "version": 1,
-  "nextId": 12,
-  "gates": [{ "id": "g1", "type": "IN", "name": "A", "x": 100, "y": 100, "val": 0 }],
-  "wires": [{ "id": "w9", "from": "g1", "to": "g3", "pin": 0 }]
-}
-```
-`from` is the source gate (its single output); `to` + `pin` identify the destination input pin. Only one wire can drive an input pin.
-
----
 
 ## README Questions
 
