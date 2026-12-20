@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gatecraft Lite – Digital Logic Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg class="logo" viewBox="0 0 32 32"><path d="M6 6h9a10 10 0 010 20H6z" fill="none" stroke="#5ad1c4" stroke-width="2.4" stroke-linejoin="round"/><circle class="spark" cx="26" cy="16" r="3" fill="#ffb938"/></svg><span>Gate<i>craft</i> Lite</span></div>
+  <div class="group"><span>Add</span>
+    <button data-add="IN" title="Toggle input">Input</button><button data-add="AND">AND</button><button data-add="OR">OR</button>
+    <button data-add="NOT">NOT</button><button data-add="XOR">XOR</button><button data-add="LED">LED</button><button data-add="CLK" title="Clock pulse">Clock</button>
+  </div>
+  <div class="group"><span>Simulate</span>
+    <button id="play" class="primary">Play</button><button id="step">Step</button>
+    <input id="speed" type="range" min="1" max="30" value="4" aria-label="Ticks per second"><b id="spv" style="font-family:var(--mono);font-weight:500;min-width:48px">4 t/s</b>
+  </div>
+  <div class="group"><span>Presets</span>
+    <select id="preset" aria-label="Load preset"><option value="">Load preset…</option><option value="half">Half Adder</option><option value="sr">SR-Latch</option><option value="osc">Oscillator</option></select>
+  </div>
+  <div class="group"><span>Circuit</span>
+    <button id="delSel" class="danger">Delete selected</button><button id="clear" class="danger">Clear</button>
+    <button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<div class="layout"><div class="work"><main>
+  <svg id="board" aria-label="Circuit workspace"></svg>
+  <div id="empty"><b>Your canvas is empty</b><span>Add a gate from the toolbar, or load a preset.</span></div>
+  <div id="hint">Click an output pin, then an input pin to wire · click a wire to cut it · click Input to toggle</div>
+</main>
+<section id="timing"><div class="th"><b>Timing diagram</b><span id="tinfo"></span><button id="ttoggle" aria-label="Collapse timing diagram">▾</button></div><canvas id="tcv"></canvas></section>
+</div>
+<aside id="side">
+  <div class="card"><h3>Circuit</h3>
+    <div class="stats"><div><b id="sGates">0</b><span>Gates</span></div><div><b id="sWires">0</b><span>Wires</span></div><div><b id="sHigh">0</b><span>HIGH wires</span></div><div><b id="sAct">0</b><span>Switching</span></div></div>
+    <div class="bar"><i id="barHigh"></i></div><small id="barTxt"></small><div id="chips"></div>
+  </div>
+  <div class="card"><h3>Inspector</h3>
+    <div id="insEmpty">Select a gate to see its live state and truth table.</div>
+    <div id="ins" hidden>
+      <input id="insName" maxlength="8" aria-label="Gate name">
+      <div class="kv"><span>Type</span><b id="insType"></b></div>
+      <div class="kv"><span>Output</span><b id="insOut" class="badge"></b></div>
+      <div class="kv"><span>Inputs</span><b id="insIn"></b></div>
+      <table id="tt"></table>
+      <button id="insToggle" hidden>Toggle input</button>
+    </div>
+  </div>
+</aside></div>
+<footer>
+  <span class="live"><i class="dot"></i><b id="state">Paused</b></span><span>Tick <b id="tick">0</b></span><span>Gates <b id="gc">0</b></span><span>Wires <b id="wc">0</b></span>
+  <span><i class="dot" style="background:var(--high)"></i>HIGH (1)</span><span><i class="dot" style="background:var(--low)"></i>LOW (0)</span>
+  <span id="msg"></span>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
