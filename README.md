@@ -82,7 +82,3 @@ function deleteGate(id){
 
 **ID clashes after import:** IDs are generated as `"g" + nextId++` / `"w" + nextId++` from one shared counter. `load()` rebuilds the graph, then computes the highest numeric suffix of every imported gate and wire ID and sets `nextId = Math.max(file.nextId, maxId + 1)`. Any gate placed afterwards gets an ID higher than everything imported, so it can't collide. Imports are also validated: wires pointing to missing gates or invalid pins are dropped, and names are regenerated if missing.
 
-## Tech stack
-- **HTML5:** SVG workspace, DOM toolbar/sidebar, `<canvas>` timing diagram.
-- **CSS3:** dark IDE-style layout, CSS variables, keyframe animations (respects `prefers-reduced-motion`).
-- **JavaScript (ES6+):** Pointer Events, Map-based graph state, double-buffered tick loop, JSON + `localStorage`.
